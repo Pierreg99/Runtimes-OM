@@ -39,3 +39,6 @@ mod tests {
         assert_eq!(run(&[Op::Halt], 1, 1), Err(Error::InvalidResult));
     }
 }
+
+pub mod wire;
+pub mod bytecode;
