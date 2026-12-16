@@ -36,3 +36,5 @@ jobs:
       - name: Pinned cross-repository wire interoperability
         if: runner.os == 'Linux'
         run: python tools/federation.py
+      - name: Authenticated local IPC regression
+        run: python tools/test_omega_ipc.py
