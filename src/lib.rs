@@ -42,3 +42,6 @@ mod tests {
 
 pub mod wire;
 pub mod bytecode;
+
+pub mod abi;
+pub mod verifier;
