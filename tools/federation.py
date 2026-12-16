@@ -4,6 +4,7 @@ import json
 import subprocess
 import tempfile
 from verify_abi import verify
+import omega_ipc as ipc
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = json.loads((ROOT / "tools/federation_pins.json").read_text())
@@ -38,10 +39,12 @@ def main():
                 assert good.stdout == b"OK\n"
                 bad = subprocess.run([str(consumer), "accept"], input=wire[:-1], capture_output=True, timeout=5)
                 assert bad.returncode != 0 and not bad.stdout
+                worker = consumer.parents[3] / "tools" / "omega_ipc.py"
+                assert ipc.exchange(consumer, [wire], worker_path=worker) == [b"OK"]
                 pairs += 1
                 print(f"{source} -> {target}: accepted hello, rejected truncation")
         assert pairs == 12
-        print("12 directed peer pairs verified")
+        print("12 directed peer pairs verified (plain and authenticated)")
 
 if __name__ == "__main__":
     main()

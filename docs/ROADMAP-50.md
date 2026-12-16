@@ -1,17 +1,17 @@
 # 50 prioritized phases / 50 priorisierte Phasen
 
-Status A = authored, not tested; C = CI configured, not verified; O = open. No phase accepted without evidence. Sequence is dependency-first; only one bounded wave at a time.
+Status V = verified for the stated bounded scope; P = partial; A = authored, not tested; C = CI configured, not verified; O = open. No phase accepted without evidence. Sequence is dependency-first; only one bounded wave at a time.
 
 | ID | Deliverable | Status | Acceptance evidence |
 |---|---|---|---|
-| RT-01 | Core baseline | A | Runnable core baseline demonstration and relevant positive/negative tests at pinned commit |
-| RT-02 | Frame codec | A | Runnable frame codec demonstration and relevant positive/negative tests at pinned commit |
-| RT-03 | Bytecode decoder | A | Runnable bytecode decoder demonstration and relevant positive/negative tests at pinned commit |
-| RT-04 | Desktop CI | C | Successful Linux/Windows/macOS jobs at same commit |
-| RT-05 | Protocol interoperability | O | Runnable protocol interoperability demonstration and relevant positive/negative tests at pinned commit |
-| RT-06 | Bytecode encoder | O | Runnable bytecode encoder demonstration and relevant positive/negative tests at pinned commit |
-| RT-07 | Static stack verifier | O | Runnable static stack verifier demonstration and relevant positive/negative tests at pinned commit |
-| RT-08 | Version negotiation | O | Runnable version negotiation demonstration and relevant positive/negative tests at pinned commit |
+| RT-01 | Core baseline | V | Runnable core baseline demonstration and relevant positive/negative tests at pinned commit |
+| RT-02 | Frame codec | V | Runnable frame codec demonstration and relevant positive/negative tests at pinned commit |
+| RT-03 | Bytecode decoder | V | Runnable bytecode decoder demonstration and relevant positive/negative tests at pinned commit |
+| RT-04 | Desktop CI | V | Successful Linux/Windows/macOS jobs at same commit |
+| RT-05 | Protocol interoperability | V | Runnable protocol interoperability demonstration and relevant positive/negative tests at pinned commit |
+| RT-06 | Bytecode encoder | V | Runnable bytecode encoder demonstration and relevant positive/negative tests at pinned commit |
+| RT-07 | Static stack verifier | V | Runnable static stack verifier demonstration and relevant positive/negative tests at pinned commit |
+| RT-08 | Version negotiation | V | Runnable version negotiation demonstration and relevant positive/negative tests at pinned commit |
 | RT-09 | Control flow | O | Runnable control flow demonstration and relevant positive/negative tests at pinned commit |
 | RT-10 | Branch verifier | O | Runnable branch verifier demonstration and relevant positive/negative tests at pinned commit |
 | RT-11 | Call frames | O | Runnable call frames demonstration and relevant positive/negative tests at pinned commit |
@@ -26,7 +26,7 @@ Status A = authored, not tested; C = CI configured, not verified; O = open. No p
 | RT-20 | Execution cancellation | O | Runnable execution cancellation demonstration and relevant positive/negative tests at pinned commit |
 | RT-21 | Host ABI | O | Runnable host abi demonstration and relevant positive/negative tests at pinned commit |
 | RT-22 | Capability table | O | Runnable capability table demonstration and relevant positive/negative tests at pinned commit |
-| RT-23 | IPC transport | O | Runnable ipc transport demonstration and relevant positive/negative tests at pinned commit |
+| RT-23 | IPC transport | P | Runnable ipc transport demonstration and relevant positive/negative tests at pinned commit |
 | RT-24 | WASM module parser | O | Runnable wasm module parser demonstration and relevant positive/negative tests at pinned commit |
 | RT-25 | WASM validation | O | Runnable wasm validation demonstration and relevant positive/negative tests at pinned commit |
 | RT-26 | WASM execution | O | Runnable wasm execution demonstration and relevant positive/negative tests at pinned commit |
@@ -54,3 +54,5 @@ Status A = authored, not tested; C = CI configured, not verified; O = open. No p
 | RT-48 | Fuzzing | O | Runnable fuzzing demonstration and relevant positive/negative tests at pinned commit |
 | RT-49 | Benchmarks and security audit | O | Runnable benchmarks and security audit demonstration and relevant positive/negative tests at pinned commit |
 | RT-50 | Release acceptance | O | Runnable release acceptance demonstration and relevant positive/negative tests at pinned commit |
+
+Wave 03 evidence: run 49785184817, 13 Linux Rust tests; 3/3 desktop ABI jobs; 12/12 directed HELLO pairs in Runtime run 49785184817. V for bounded core baseline, frame, CI, HELLO interoperability, bytecode decoder/encoder/verifier and ABI version negotiation only; full production/security/native coverage not implied. Wave 04 new SDK pending.
