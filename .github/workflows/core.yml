@@ -5,6 +5,9 @@ on:
     paths:
       - 'src/**'
       - 'Cargo.*'
+      - 'examples/**'
+      - 'ffi/**'
+      - 'tools/**'
       - '.github/workflows/core.yml'
   workflow_dispatch:
 permissions:
@@ -28,3 +31,8 @@ jobs:
       - run: rustc +stable --version
       - run: cargo +stable test --locked --all-targets
       - run: cargo +stable build --locked
+      - name: Exported C ABI and binary wire process probe
+        run: python tools/verify_abi.py
+      - name: Pinned cross-repository wire interoperability
+        if: runner.os == 'Linux'
+        run: python tools/federation.py
